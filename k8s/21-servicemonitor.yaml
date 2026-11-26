@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: beyla
+  namespace: perf-lab
+  labels: { app: beyla }
+spec:
+  selector:
+    matchLabels: { app: beyla }
+  namespaceSelector:
+    matchNames: ["perf-lab"]
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 5s

@@ -1,0 +1,512 @@
+{
+    "schemaVersion":  39,
+    "templating":  {
+                       "list":  [
+                                    {
+                                        "query":  "prometheus",
+                                        "label":  "Datasource",
+                                        "name":  "ds",
+                                        "type":  "datasource",
+                                        "current":  {
+
+                                                    }
+                                    }
+                                ]
+                   },
+    "version":  1,
+    "panels":  [
+                   {
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   },
+                       "id":  1,
+                       "type":  "timeseries",
+                       "description":  "",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "${ds}"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "fillOpacity":  8,
+                                                                           "lineWidth":  2
+                                                                       },
+                                                            "unit":  "reqps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "{{service_name}}",
+                                           "expr":  "sum(rate(http_server_request_duration_seconds_count{namespace=\"perf-lab\"}[1m])) by (service_name)",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "RATE - requests/s per service (server side)",
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  12,
+                                       "x":  0,
+                                       "h":  8
+                                   }
+                   },
+                   {
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   },
+                       "id":  2,
+                       "type":  "timeseries",
+                       "description":  "",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "${ds}"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "fillOpacity":  8,
+                                                                           "lineWidth":  2
+                                                                       },
+                                                            "unit":  "s"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "p50",
+                                           "expr":  "histogram_quantile(0.5, sum(rate(http_server_request_duration_seconds_bucket{service_name=\"order-api\"}[1m])) by (le))",
+                                           "refId":  "A"
+                                       },
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "p95",
+                                           "expr":  "histogram_quantile(0.95, sum(rate(http_server_request_duration_seconds_bucket{service_name=\"order-api\"}[1m])) by (le))",
+                                           "refId":  "B"
+                                       },
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "p99",
+                                           "expr":  "histogram_quantile(0.99, sum(rate(http_server_request_duration_seconds_bucket{service_name=\"order-api\"}[1m])) by (le))",
+                                           "refId":  "C"
+                                       },
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "mean",
+                                           "expr":  "sum(rate(http_server_request_duration_seconds_sum{service_name=\"order-api\"}[1m])) / sum(rate(http_server_request_duration_seconds_count{service_name=\"order-api\"}[1m]))",
+                                           "refId":  "D"
+                                       }
+                                   ],
+                       "title":  "DURATION - order-api p50 / p95 / p99",
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  12,
+                                       "x":  12,
+                                       "h":  8
+                                   }
+                   },
+                   {
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   },
+                       "id":  3,
+                       "type":  "timeseries",
+                       "description":  "",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "${ds}"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "fillOpacity":  8,
+                                                                           "lineWidth":  2
+                                                                       },
+                                                            "unit":  "s"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "p50",
+                                           "expr":  "histogram_quantile(0.5, sum(rate(http_server_request_duration_seconds_bucket{service_name=\"pricing-engine\"}[1m])) by (le))",
+                                           "refId":  "A"
+                                       },
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "p95",
+                                           "expr":  "histogram_quantile(0.95, sum(rate(http_server_request_duration_seconds_bucket{service_name=\"pricing-engine\"}[1m])) by (le))",
+                                           "refId":  "B"
+                                       },
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "p99",
+                                           "expr":  "histogram_quantile(0.99, sum(rate(http_server_request_duration_seconds_bucket{service_name=\"pricing-engine\"}[1m])) by (le))",
+                                           "refId":  "C"
+                                       },
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "mean",
+                                           "expr":  "sum(rate(http_server_request_duration_seconds_sum{service_name=\"pricing-engine\"}[1m])) / sum(rate(http_server_request_duration_seconds_count{service_name=\"pricing-engine\"}[1m]))",
+                                           "refId":  "D"
+                                       }
+                                   ],
+                       "title":  "DURATION - pricing-engine p50 / p95 / p99",
+                       "gridPos":  {
+                                       "y":  8,
+                                       "w":  12,
+                                       "x":  0,
+                                       "h":  8
+                                   }
+                   },
+                   {
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   },
+                       "id":  4,
+                       "type":  "timeseries",
+                       "description":  "",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "${ds}"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "fillOpacity":  8,
+                                                                           "lineWidth":  2
+                                                                       },
+                                                            "unit":  "s"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "T_server(A)",
+                                           "expr":  "sum(rate(http_server_request_duration_seconds_sum{service_name=\"order-api\"}[1m])) / sum(rate(http_server_request_duration_seconds_count{service_name=\"order-api\"}[1m]))",
+                                           "refId":  "A"
+                                       },
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "T_client(A-\u003eB)",
+                                           "expr":  "sum(rate(http_client_request_duration_seconds_sum{service_name=\"order-api\"}[1m])) / sum(rate(http_client_request_duration_seconds_count{service_name=\"order-api\"}[1m]))",
+                                           "refId":  "B"
+                                       },
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "T_internal(A)",
+                                           "expr":  "(sum(rate(http_server_request_duration_seconds_sum{service_name=\"order-api\"}[1m])) / sum(rate(http_server_request_duration_seconds_count{service_name=\"order-api\"}[1m]))) - (sum(rate(http_client_request_duration_seconds_sum{service_name=\"order-api\"}[1m])) / sum(rate(http_client_request_duration_seconds_count{service_name=\"order-api\"}[1m])))",
+                                           "refId":  "C"
+                                       },
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "T_server(B)",
+                                           "expr":  "sum(rate(http_server_request_duration_seconds_sum{service_name=\"pricing-engine\"}[1m])) / sum(rate(http_server_request_duration_seconds_count{service_name=\"pricing-engine\"}[1m]))",
+                                           "refId":  "D"
+                                       }
+                                   ],
+                       "title":  "Latency decomposition (mean): T_internal(A) = T_server(A) - T_client(A-\u003eB)",
+                       "gridPos":  {
+                                       "y":  8,
+                                       "w":  12,
+                                       "x":  12,
+                                       "h":  8
+                                   }
+                   },
+                   {
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   },
+                       "id":  5,
+                       "type":  "timeseries",
+                       "description":  "",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "${ds}"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "fillOpacity":  8,
+                                                                           "lineWidth":  2
+                                                                       },
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "{{service_name}}",
+                                           "expr":  "100 * sum(rate(http_server_request_duration_seconds_count{namespace=\"perf-lab\",http_response_status_code=~\"5..\"}[1m])) by (service_name) / sum(rate(http_server_request_duration_seconds_count{namespace=\"perf-lab\"}[1m])) by (service_name)",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "ERRORS - HTTP 5xx ratio per service (%)",
+                       "gridPos":  {
+                                       "y":  16,
+                                       "w":  12,
+                                       "x":  0,
+                                       "h":  8
+                                   }
+                   },
+                   {
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   },
+                       "id":  6,
+                       "type":  "timeseries",
+                       "description":  "",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "${ds}"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "fillOpacity":  8,
+                                                                           "lineWidth":  2
+                                                                       },
+                                                            "unit":  "reqps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "{{http_response_status_code}}",
+                                           "expr":  "sum(rate(http_client_request_duration_seconds_count{service_name=\"order-api\"}[1m])) by (http_response_status_code)",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Client-side view of A-\u003eB: requests/s by status code",
+                       "gridPos":  {
+                                       "y":  16,
+                                       "w":  12,
+                                       "x":  12,
+                                       "h":  8
+                                   }
+                   },
+                   {
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   },
+                       "id":  7,
+                       "type":  "timeseries",
+                       "description":  "",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "${ds}"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "fillOpacity":  8,
+                                                                           "lineWidth":  2
+                                                                       },
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "cpu cores used",
+                                           "expr":  "sum(rate(container_cpu_usage_seconds_total{namespace=\"perf-lab\",pod=~\"pricing-engine.*\",container=\"pricing-engine\"}[1m]))",
+                                           "refId":  "A"
+                                       },
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "throttled periods ratio",
+                                           "expr":  "sum(rate(container_cpu_cfs_throttled_periods_total{namespace=\"perf-lab\",pod=~\"pricing-engine.*\",container=\"pricing-engine\"}[1m])) / sum(rate(container_cpu_cfs_periods_total{namespace=\"perf-lab\",pod=~\"pricing-engine.*\",container=\"pricing-engine\"}[1m]))",
+                                           "refId":  "B"
+                                       }
+                                   ],
+                       "title":  "pricing-engine CPU usage (cores) and throttling ratio",
+                       "gridPos":  {
+                                       "y":  24,
+                                       "w":  12,
+                                       "x":  0,
+                                       "h":  8
+                                   }
+                   },
+                   {
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   },
+                       "id":  8,
+                       "type":  "timeseries",
+                       "description":  "",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "${ds}"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "fillOpacity":  8,
+                                                                           "lineWidth":  2
+                                                                       },
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "${ds}"
+                                                          },
+                                           "legendFormat":  "L = lambda*W",
+                                           "expr":  "sum(rate(http_server_request_duration_seconds_count{service_name=\"pricing-engine\"}[1m])) * (sum(rate(http_server_request_duration_seconds_sum{service_name=\"pricing-engine\"}[1m])) / sum(rate(http_server_request_duration_seconds_count{service_name=\"pricing-engine\"}[1m])))",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Little\u0027s law: L = lambda x W  (in-flight requests inside pricing-engine)",
+                       "gridPos":  {
+                                       "y":  24,
+                                       "w":  12,
+                                       "x":  12,
+                                       "h":  8
+                                   }
+                   }
+               ],
+    "tags":  [
+                 "tp",
+                 "ebpf"
+             ],
+    "time":  {
+                 "to":  "now",
+                 "from":  "now-30m"
+             },
+    "refresh":  "5s",
+    "title":  "Perf-Lab RED (eBPF / Beyla)",
+    "uid":  "perf-lab-red"
+}
